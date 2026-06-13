@@ -1,5 +1,6 @@
 import ast.Statement;
 import catalog.DatabaseCatalog;
+import catalog.StorageManager;
 import executor.QueryExecutor;
 import parser.SqlParser;
 
@@ -13,16 +14,14 @@ public class Main {
 
         SqlParser parser = new SqlParser();
 
-        DatabaseCatalog catalog =
-                new DatabaseCatalog();
+        StorageManager storageManager = new StorageManager();
 
-        QueryExecutor executor =
-                new QueryExecutor(catalog);
+        DatabaseCatalog catalog = new DatabaseCatalog(storageManager);
+
+        QueryExecutor executor = new QueryExecutor(catalog);
 
         while (true) {
-
             System.out.print("db> ");
-
             String sql = scanner.nextLine();
 
             if (sql.equalsIgnoreCase("exit")) {
@@ -30,17 +29,10 @@ public class Main {
             }
 
             try {
-
-                Statement statement =
-                        parser.parse(sql);
-
+                Statement statement = parser.parse(sql);
                 executor.execute(statement);
-
             } catch (Exception e) {
-
-                System.out.println(
-                        "Error: " + e.getMessage()
-                );
+                System.out.println("Error: " + e.getMessage());
             }
         }
     }
